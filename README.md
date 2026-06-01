@@ -19,20 +19,6 @@ This repository is organized as a competition research lab rather than a single 
 | `ROUND_4/` | Round 4 strategy candidates, tuning scripts, diagnostics, and tests. |
 | `ROUND_5/` | Round 5 research scripts, sweep tools, platform log utilities, and final-style trader. |
 
-## Suggested GitHub Name
-
-Recommended repository name:
-
-```text
-imc-prosperity-4-strategy-lab
-```
-
-Alternative names:
-
-```text
-prosperity-4-trading-lab
-imc-prosperity-research
-prosperity-strategy-workbench
 ```
 
 ## Setup
@@ -92,24 +78,6 @@ python research_round5.py
 | `ROUND_5/research_round5.py` | Round 5 market data research and signal scanning. |
 | `ROUND_5/strategy_tuner.py` | Round 5 configurable strategy tuning utility. |
 | `ROUND_5/trader.py` | Round 5 final-style trader implementation. |
-
-## What To Include In GitHub
-
-Recommended files to include:
-
-- Python strategy, research, tuning, and test files.
-- Markdown documentation such as this README and round notes.
-- Public competition CSV data if you want the project to be reproducible.
-- Small notebooks that contain useful analysis, after clearing unnecessary outputs.
-
-Recommended files to exclude:
-
-- `__pycache__/`, `.ipynb_checkpoints/`, and other local caches.
-- `.zip` submission bundles.
-- `.log` files and generated platform logs.
-- Timestamped run folders and generated backtest output.
-- Generated research output tables that can be recreated from scripts.
-- Local virtual environments and editor metadata.
 
 ## Notes
 
