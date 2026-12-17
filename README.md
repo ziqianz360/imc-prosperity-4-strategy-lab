@@ -1,14 +1,20 @@
-# IMC Prosperity 4 Strategy Lab
+# IMC Prosperity 4 strategy lab
 
-Research notes, backtesting utilities, and round-by-round Python trading strategies for the IMC Prosperity 4 algorithmic trading competition.
+I built Python trading strategies for the IMC Prosperity 4 competition and tested them against historical order books. The project follows the work from a [tutorial backtester](TUTORIAL_ROUND_1/backtester.py) through [options experiments](ROUND_3/experiments.md) to a [Round 5 trader](ROUND_5/trader.py).
 
-## Repository Description
+## One decision from Round 3
 
-Round-by-round strategy development workspace for IMC Prosperity 4, including tutorial backtesting tools, market data analysis scripts, tuned trading candidates, and final submission-style traders.
+When should the trader stop opening short calls as the underlying rises? I varied the cutoff while keeping the rest of the strategy fixed.
 
-## What Is Inside
+| Short-call cutoff | Simulated P&L across three days |
+| --- | ---: |
+| 5,258 | 309,385.0 |
+| 5,262 (baseline) | 321,139.5 |
+| 5,265 | 333,940.0 |
 
-This repository is organized as a competition research lab rather than a single production package. Each folder captures a different stage of strategy development:
+The higher cutoff improved simulated P&L on all three historical days. These values are in competition units and apply to this local backtest only. The [experiment log](ROUND_3/experiments.md) records the product breakdown and trade-offs, including the effect of limiting exposure to the underlying.
+
+## Repository guide
 
 | Path | Purpose |
 | --- | --- |
@@ -18,8 +24,6 @@ This repository is organized as a competition research lab rather than a single 
 | `ROUND_3/` | Round 3 strategy work, experiments, datasets, notebooks, and run outputs. |
 | `ROUND_4/` | Round 4 strategy candidates, tuning scripts, diagnostics, and tests. |
 | `ROUND_5/` | Round 5 research scripts, sweep tools, platform log utilities, and final-style trader. |
-
-```
 
 ## Setup
 
@@ -34,34 +38,32 @@ python -m pip install pandas numpy
 
 If you want to run the later-round backtesting/tuning scripts that import `prosperity4bt`, install that package in the same environment before running those scripts.
 
-## Quick Start
+## Quick start
+
+Run each example from the repository root.
 
 Run the tutorial backtester:
 
 ```bash
-cd TUTORIAL_ROUND_1
-python run_backtest.py
+(cd TUTORIAL_ROUND_1 && python run_backtest.py)
 ```
 
 Compare tutorial strategies:
 
 ```bash
-cd TUTORIAL_ROUND_1
-python run_backtest.py --compare
+(cd TUTORIAL_ROUND_1 && python run_backtest.py --compare)
 ```
 
 Run the Round 4 unit tests:
 
 ```bash
-cd ROUND_4
-python -m unittest test_round4_hydrogel.py
+(cd ROUND_4 && python -m unittest test_round4_hydrogel.py)
 ```
 
 Run Round 5 research summaries:
 
 ```bash
-cd ROUND_5
-python research_round5.py
+(cd ROUND_5 && python research_round5.py)
 ```
 
 ## Key Files
